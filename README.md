@@ -1,89 +1,90 @@
-<div align="center">
-
-<img src="icons/icon128.png" width="72" alt="SetLoop icon" />
-
 # SetLoop
 
-**Voice-controlled video looping for Chrome.**
+[![build](https://github.com/harrison-daniel/SetLoop/actions/workflows/build.yml/badge.svg)](https://github.com/harrison-daniel/SetLoop/actions/workflows/build.yml)
 
-Loop any section, adjust speed, and bookmark moments hands-free — or use the draggable loop bar and customizable presets for precise control with your mouse.
+Video looping for musicians on Chrome. Loop any section, slow it down, run a metronome, and mark the spots you keep coming back to.
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-f59e42?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/setloop/blbfpomkgdbhmcfnfpfaogncjacebdhp)
-&nbsp;[![Website](https://img.shields.io/badge/Website-setloop.app-f59e42)](https://setloop.app)
-&nbsp;[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](./LICENSE)
-
-<br>
-
-<img src="docs/demo.gif" width="720" alt="SetLoop demo: speaking a command to loop a video section" />
-
-</div>
-
----
-
-Say **"loop last 30 at 75"** — and SetLoop loops the last 30 seconds at 75% speed. Say **"loop stop"** when you're done. Works on any site with HTML5 video — YouTube, Vimeo, Coursera, and more. Perfect for any tutorial videos.
+The on-screen panel, timeline In/Out markers, keyboard shortcuts and saved library all work with **no microphone**. Voice is optional: turn it on and say **"loop last 30 at 75"** to loop the last 30 seconds at 75% speed, or **"loop stop"** when done.
 
 ## Install
 
-**[Add to Chrome →](https://chromewebstore.google.com/detail/setloop/blbfpomkgdbhmcfnfpfaogncjacebdhp)**
+[Chrome Web Store →](#) *(link when published)*
 
 Or load unpacked:
-
 1. Clone this repo and run `node build.js`
-2. Open `chrome://extensions` and toggle on **Developer mode**
+2. Open `chrome://extensions`, toggle Developer mode
 3. Click **Load unpacked** and select the `dist/` folder
 
-## Voice commands
+## Commands
 
-| Command                   | What it does                           |
-| ------------------------- | -------------------------------------- |
-| `loop last 30 at 75`      | Loop the last 30s at 75% speed         |
+| Command | What it does |
+|---|---|
+| `loop last 30 at 75` | Loop the last 30s at 75% speed |
 | `loop last 20 at 50 ramp` | Start at 50%, increase speed each loop |
-| `loop stop`               | End the loop, restore speed            |
-| `wider` / `tighter`       | Adjust the loop start ±2s              |
-| `slower` / `faster`       | Adjust speed ±25%                      |
-| `speed 63`                | Set an exact speed (any %)             |
-| `back 10` / `forward 10`  | Skip seconds                           |
-| `bookmark`                | Save the current timestamp             |
-| `mic off`                 | Turn off the microphone                |
+| `loop stop` | End the loop, restore speed |
+| `wider` / `tighter` | Adjust the loop start ±2s |
+| `slower` / `faster` | Adjust speed ±25% |
+| `speed 63` | Set an exact speed (any %) |
+| `back 10` / `forward 10` | Skip seconds |
+| `bookmark` | Save the current timestamp |
+| `mic off` | Turn off the microphone |
 
-> **Strict parsing (on by default):** commands require a `loop` prefix — say `loop stop`, `loop slower` — so ambient speech from the video can't trigger actions by accident. Turn it off in the popup to use bare commands like `stop` and `slower`. Or use **Push-to-Talk** (hold `` ` ``), which never misfires.
+Tip: prefix short commands with "loop" (`loop stop`, `loop slower`) in Always-On mode so ambient speech from the video doesn't trigger actions.
 
 ## Modes
 
-- **Always On** — mic stays on; speak commands anytime.
+- **Always On** — mic stays on, speak commands anytime
 - **Push-to-Talk** — hold the `` ` `` key, speak, release. Most reliable in noisy rooms.
 
 ## Keyboard shortcuts
 
-| Shortcut     | Action                          |
-| ------------ | ------------------------------- |
-| `Alt+V`      | Toggle voice on/off             |
-| `Alt+B`      | Bookmark the current time       |
+| Shortcut | Action |
+|---|---|
+| `Alt+V` | Toggle voice on/off |
+| `Alt+B` | Save — the current loop, or the current moment |
+| `Alt+K` | Toggle in-page keyboard mode |
 | Hold `` ` `` | Push-to-Talk (when in PTT mode) |
+
+With keyboard mode on (`Alt+K`), single keys act on the video. They take
+priority over the site's own shortcuts while active.
+
+| Key | Action |
+|---|---|
+| `i` / `o` | Mark In / Out — setting Out starts the loop |
+| `l` | Loop on/off |
+| `s` | Save — the loop (range + speed) if one is marked, else the moment |
+| `b` | Bookmark the moment, even during a loop |
+| `m` | Metronome on/off |
+| `p` | Play / pause |
+| `r` | Speed ramp on/off |
+| `[` / `]` | Speed −/+ 5% |
+| `\` | Reset speed to 1× |
 
 ## Privacy
 
-SetLoop uses Chrome's built-in `SpeechRecognition` API. While the mic is active, Chrome transmits audio to Google's speech service and returns a transcript. SetLoop reads that transcript, matches a command, and acts — it never stores or forwards the audio itself.
+SetLoop uses Chrome's built-in `SpeechRecognition` API. While the mic is active, Chrome transmits audio to Google's speech service and returns a transcript. SetLoop reads the transcript, matches a command, and acts — it does not store or forward the audio itself.
 
 - No accounts, analytics, tracking, or telemetry
-- No host permissions
+- Runs on YouTube watch pages via a declared content script; elsewhere it injects only when you invoke it (`activeTab`)
+- No remote code, no external requests of its own
 - Bookmarks and preferences stay on your device via `chrome.storage.local`
 
 Full policy: [PRIVACY.md](./PRIVACY.md)
 
 ## Permissions
 
-| Permission  | Why                                                  |
-| ----------- | ---------------------------------------------------- |
-| `activeTab` | Access the current tab when you activate SetLoop     |
-| `storage`   | Save bookmarks and preferences locally               |
+| Permission | Why |
+|---|---|
+| `activeTab` | Access the current tab when you activate SetLoop |
+| `storage` | Save bookmarks and preferences locally |
 | `scripting` | Inject the overlay/control script on the current tab |
 
-## How it works
+## Tech
 
-- **Manifest V3**, zero runtime dependencies, no build-time compilation — vanilla JS
+- Manifest V3
+- Zero runtime dependencies, no build-time compilation, vanilla JS
 - CSP: `script-src 'self'; object-src 'self'`
-- `SpeechRecognition` runs in the content script (page origin), so user-gesture propagation is clean and mic permission follows the standard per-site prompt
+- `SpeechRecognition` runs in the content script (page origin) so user-gesture propagation is clean and mic permission follows the standard per-site prompt
 
 ## Build
 
@@ -91,22 +92,7 @@ Full policy: [PRIVACY.md](./PRIVACY.md)
 node build.js
 ```
 
-Output lands in `dist/`. Load that folder as an unpacked extension.
-
-<details>
-<summary><b>Development workflow</b></summary>
-
-<br>
-
-For local development, load the **repo root** (not `dist/`) as the unpacked extension. The source has `DEBUG = true`, so console logs (`[SetLoop] …`) appear in DevTools — invaluable for diagnosing SpeechRecognition lifecycle issues. Only load one copy at a time (root **or** dist, never both).
-
-```
-chrome://extensions → Load unpacked → select repo root
-```
-
-`build.js` strips `DEBUG` to `false` when producing `dist/` for shipping. **Never ship the root folder; always ship `dist/`.**
-
-</details>
+Output in `dist/`. Load that folder as an unpacked extension.
 
 ## Repo layout
 
@@ -115,7 +101,6 @@ SetLoop/
 ├── manifest.json, *.js, *.html, *.css   ← extension source
 ├── build.js                              ← build script (zero deps)
 ├── icons/                                ← extension + website icons
-├── docs/                                 ← README demo GIF + screenshots
 ├── site/                                 ← Cloudflare Pages root (setloop.app)
 │   ├── index.html                        ← landing page
 │   ├── privacy/index.html                ← auto-mirrored from root privacy.html
@@ -124,10 +109,8 @@ SetLoop/
 └── .github/workflows/build.yml           ← CI: builds extension on every push
 ```
 
-`build.js` produces `dist/` for the Chrome Web Store and syncs `privacy.html` + `icons/` into `site/`, so `setloop.app/privacy` always matches the in-extension privacy page.
+`build.js` produces `dist/` for the Chrome Web Store and syncs `privacy.html` + `icons/` into `site/` so `setloop.app/privacy` always matches the in-extension privacy page.
 
 ## License
 
-© 2026 Harrison Daniel. All rights reserved.
-
-This code is **source-available, not open source.** It's published here for portfolio and reference viewing only. You're welcome to read it, but copying, reuse, modification, or redistribution isn't permitted without written permission. See [LICENSE](./LICENSE) for details.
+MIT

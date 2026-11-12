@@ -1,23 +1,30 @@
 /* SetLoop Overlay */
+
+/* Brand orange — matches icons/*.png (Canva #FFA31B). Single source of truth
+   for this file. Scoped to :root (not #vl-root) because timeline markers are
+   attached inside the host player, outside our container. Prefixed --vl- to
+   avoid colliding with the host page's own custom properties. */
+:root { --vl-or: #FFA31B; --vl-or-rgb: 255,163,27; }
+
 #vl-root { position:fixed; top:12px; right:12px; z-index:2147483647; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; pointer-events:none; display:flex; flex-direction:column; align-items:flex-end; gap:5px; line-height:1; }
 
 /* Pill */
 .vl-pill { position:relative; display:inline-flex; align-items:center; gap:5px; padding:5px 6px 5px 10px; background:rgba(8,8,8,0.82); backdrop-filter:blur(20px) saturate(1.4); -webkit-backdrop-filter:blur(20px) saturate(1.4); border:1px solid rgba(255,255,255,0.07); border-radius:100px; pointer-events:auto; cursor:grab; transition:border-color 0.35s,box-shadow 0.35s; box-shadow:0 1px 12px rgba(0,0,0,0.35); user-select:none; overflow:hidden; }
 .vl-pill:active { cursor:grabbing; }
 .vl-pill-on { border-color:rgba(74,222,128,0.22); box-shadow:0 1px 12px rgba(0,0,0,0.35),0 0 0 1px rgba(74,222,128,0.08); }
-.vl-pill-loop { border-color:rgba(245,158,66,0.28); box-shadow:0 1px 12px rgba(0,0,0,0.35),0 0 0 1px rgba(245,158,66,0.1); }
+.vl-pill-loop { border-color:rgba(var(--vl-or-rgb),0.28); box-shadow:0 1px 12px rgba(0,0,0,0.35),0 0 0 1px rgba(var(--vl-or-rgb),0.1); }
 
 /* Loop progress */
-.vl-progress { position:absolute; left:0; bottom:0; height:2px; width:0; background:rgba(245,158,66,0.6); border-radius:0 1px 0 100px; transition:width 0.08s linear; pointer-events:none; }
+.vl-progress { position:absolute; left:0; bottom:0; height:2px; width:0; background:rgba(var(--vl-or-rgb),0.6); border-radius:0 1px 0 100px; transition:width 0.08s linear; pointer-events:none; }
 
 /* Dot */
 .vl-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.15); flex-shrink:0; transition:background 0.25s; }
 .vl-dot-on { background:#4ADE80; animation:vlPG 1.5s ease-in-out infinite; }
-.vl-dot-loop { background:#F59E42; animation:vlPO 1s ease-in-out infinite; }
+.vl-dot-loop { background:var(--vl-or); animation:vlPO 1s ease-in-out infinite; }
 .vl-dot-ok { background:#4ADE80; }
 .vl-dot-err { background:#F87171; }
 @keyframes vlPG { 0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.35);} 50%{box-shadow:0 0 0 4px rgba(74,222,128,0);} }
-@keyframes vlPO { 0%,100%{box-shadow:0 0 0 0 rgba(245,158,66,0.35);} 50%{box-shadow:0 0 0 4px rgba(245,158,66,0);} }
+@keyframes vlPO { 0%,100%{box-shadow:0 0 0 0 rgba(var(--vl-or-rgb),0.35);} 50%{box-shadow:0 0 0 4px rgba(var(--vl-or-rgb),0);} }
 
 /* Label */
 .vl-label { font-size:11px; font-weight:500; color:rgba(255,255,255,0.7); letter-spacing:0.01em; white-space:nowrap; max-width:260px; overflow:hidden; text-overflow:ellipsis; padding-right:2px; }
@@ -70,7 +77,7 @@
 .vl-qa-edit { display:flex; align-items:center; gap:3px; pointer-events:auto; }
 .vl-qa-input { width:40px; padding:3px 5px; border:1px solid rgba(255,255,255,0.1); border-radius:5px; background:rgba(0,0,0,0.4); color:#fff; font-family:inherit; font-size:11px; text-align:center; outline:none; -moz-appearance:textfield; }
 .vl-qa-input::-webkit-inner-spin-button,.vl-qa-input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
-.vl-qa-input:focus { border-color:rgba(245,158,66,0.4); }
+.vl-qa-input:focus { border-color:rgba(var(--vl-or-rgb),0.4); }
 .vl-qa-at { color:rgba(255,255,255,0.25); font-size:10px; }
 .vl-qa-save { background:rgba(74,222,128,0.12) !important; color:#4ADE80 !important; border-color:rgba(74,222,128,0.2) !important; }
 .vl-qa-reset { background:rgba(255,255,255,0.06) !important; color:rgba(255,255,255,0.55) !important; border-color:rgba(255,255,255,0.08) !important; }
@@ -91,12 +98,6 @@
 .vl-pill-paused { border-color: rgba(251,191,36,0.28); box-shadow: 0 1px 12px rgba(0,0,0,0.35), 0 0 0 1px rgba(251,191,36,0.1); }
 @keyframes vlPY { 0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0.4);} 50%{box-shadow:0 0 0 5px rgba(251,191,36,0);} }
 
-/* Mark-pending state — teal pulse, waiting for "mark stop" */
-.vl-dot-mark { background: #2DD4BF; animation: vlPTeal 0.7s ease-in-out infinite; }
-.vl-pill-mark { border-color: rgba(45,212,191,0.28); box-shadow: 0 1px 12px rgba(0,0,0,0.35), 0 0 0 1px rgba(45,212,191,0.1); }
-@keyframes vlPTeal { 0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0.4);} 50%{box-shadow:0 0 0 5px rgba(45,212,191,0);} }
-.vl-label-mark { color: #2DD4BF !important; }
-
 /* Mic button paused state — orange */
 .vl-btn-paused { color: #FBBF24 !important; background: rgba(251,191,36,0.1); }
 .vl-btn-paused:hover { background: rgba(251,191,36,0.18); }
@@ -113,149 +114,230 @@
 .vl-dot-miss { background:#F87171 !important; animation:vlMiss 0.4s ease-out 1 !important; }
 @keyframes vlMiss { 0%{box-shadow:0 0 0 0 rgba(248,113,113,0.6);transform:scale(1.4);} 100%{box-shadow:0 0 0 6px rgba(248,113,113,0);transform:scale(1);} }
 
-/* Inline tip — persistent below the pill, dismissable, with optional action */
-.vl-tip {
-  display:flex; align-items:center; gap:8px;
-  max-width:280px;
-  padding:7px 8px 7px 12px;
-  background:rgba(245,158,66,0.12);
-  border:1px solid rgba(245,158,66,0.25);
-  border-radius:10px;
-  pointer-events:auto;
-  font-size:11px; color:rgba(255,255,255,0.85);
-  line-height:1.35;
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  box-shadow:0 1px 12px rgba(0,0,0,0.25);
+/* ═══════════════════════════════════════════════════════════════════════
+   Loop region on the timeline (In/Out handles drawn over the native bar)
+   ═══════════════════════════════════════════════════════════════════════ */
+.vl-loop-region { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:60; }
+.vl-loop-band {
+  position:absolute; top:0; height:100%; min-height:5px;
+  background:rgba(var(--vl-or-rgb),0.30);
+  border-left:2px solid var(--vl-or); border-right:2px solid var(--vl-or);
+  box-sizing:border-box; pointer-events:none;
 }
-.vl-tip[hidden] { display:none; }
-.vl-tip span { flex:1; }
-.vl-tip-action {
-  border:none;
-  background:rgba(245,158,66,0.25);
-  color:#FCD9A8;
-  font-family:inherit; font-size:10.5px; font-weight:600;
-  padding:4px 9px;
-  border-radius:7px;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:background 0.15s, color 0.15s;
+.vl-region-live .vl-loop-band { background:rgba(var(--vl-or-rgb),0.42); box-shadow:0 0 8px rgba(var(--vl-or-rgb),0.4); }
+.vl-loop-h {
+  position:absolute; top:50%; width:12px; height:18px;
+  transform:translate(-50%,-50%);
+  background:var(--vl-or); border:1px solid rgba(0,0,0,0.45); border-radius:3px;
+  pointer-events:auto; cursor:ew-resize; z-index:62;
+  box-shadow:0 1px 4px rgba(0,0,0,0.55);
+  touch-action:none;
 }
-.vl-tip-action:hover { background:rgba(245,158,66,0.4); color:#fff; }
-.vl-tip-x {
-  border:none; background:transparent;
-  color:rgba(255,255,255,0.4);
-  cursor:pointer;
-  width:18px; height:18px;
-  display:flex; align-items:center; justify-content:center;
-  border-radius:4px;
-  font-size:14px; line-height:1; padding:0;
-  transition:color 0.15s, background 0.15s;
+.vl-loop-h::after {
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:2px; height:9px; background:rgba(0,0,0,0.45); border-radius:1px;
 }
-.vl-tip-x:hover { color:#fff; background:rgba(255,255,255,0.08); }
+.vl-loop-h:hover { background:#fbbf24; transform:translate(-50%,-50%) scale(1.12); }
+.vl-loop-lbl {
+  position:absolute; top:-26px; transform:translateX(-50%);
+  background:rgba(0,0,0,0.88); color:#fff; font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:3px 6px; border-radius:4px; pointer-events:none; white-space:nowrap; z-index:63;
+}
 
-/* Loop Timeline */
-.vl-tl {
-  width:240px;
-  padding:8px 10px 7px;
-  background:rgba(8,8,8,0.82);
-  backdrop-filter:blur(20px) saturate(1.4);
-  -webkit-backdrop-filter:blur(20px) saturate(1.4);
-  border:1px solid rgba(255,255,255,0.07);
-  border-radius:10px;
+/* ═══════════════════════════════════════════════════════════════════════
+   Player dock (Mark In/Out · Loop · Speed · Metronome · presets)
+   ═══════════════════════════════════════════════════════════════════════ */
+/* bottom:92px clears YouTube's control bar (~48px), the In/Out handles centred
+   on the progress bar, and their time labels 26px above it. Matches
+   DOCK_BOTTOM_RESERVE in content.js — change both together. */
+.vl-dock {
+  position:absolute; left:12px; bottom:92px; z-index:65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   pointer-events:auto;
-  box-shadow:0 1px 12px rgba(0,0,0,0.35);
 }
-.vl-tl[hidden] { display:none; }
-.vl-tl-track {
-  position:relative;
-  height:6px;
-  background:rgba(255,255,255,0.08);
-  border-radius:3px;
-  cursor:pointer;
-  margin-bottom:5px;
-  overflow:visible;
+.vl-dock-fixed { position:fixed; left:12px; bottom:80px; }
+
+/* Panel off: tab and body hidden, #vlToast stays mounted so Alt+B still
+   reports back. */
+.vl-dock-off > .vl-tab,
+.vl-dock-off > .vl-dock-inner { display:none; }
+.vl-dock-inner {
+  display:flex; flex-direction:column; gap:6px;
+  padding:9px 10px; width:262px; box-sizing:border-box;
+  background:rgba(8,8,8,0.86); backdrop-filter:blur(20px) saturate(1.3);
+  -webkit-backdrop-filter:blur(20px) saturate(1.3);
+  border:1px solid rgba(255,255,255,0.08); border-radius:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.45);
 }
-.vl-tl-loop {
-  position:absolute;
-  top:0; height:100%;
-  background:rgba(245,158,66,0.45);
-  border-radius:3px;
-  pointer-events:auto;
-  cursor:grab;
-  z-index:1;
+.vl-dock-collapsed .vl-dock-inner { display:none; }
+.vl-dock > .vl-toast { position:absolute; top:calc(100% + 6px); left:0; white-space:nowrap; margin:0; }
+.vl-dock-collapse {
+  position:absolute; top:-9px; right:-9px; width:20px; height:20px;
+  border:1px solid rgba(255,255,255,0.12); border-radius:50%;
+  background:rgba(20,20,20,0.95); color:rgba(255,255,255,0.7);
+  font-size:13px; line-height:1; cursor:pointer; padding:0;
 }
-.vl-tl-loop:active { cursor:grabbing; }
-.vl-tl-h {
-  position:absolute;
-  top:50%; transform:translateY(-50%);
-  width:12px; height:20px;
-  background:#F59E42;
-  border-radius:3px;
-  cursor:ew-resize;
-  margin-left:-6px;
-  z-index:2;
-  transition:box-shadow 0.12s;
+.vl-dock-collapse:hover { color:#fff; }
+
+/* Panel header (voice status + mic/bookmark/copy + drag grip + collapse) */
+.vl-dock-head { display:flex; align-items:center; gap:5px; }
+.vl-dock-head .vl-pill { flex:1; min-width:0; cursor:default; }
+.vl-dock-head .vl-label { flex:1 1 auto; min-width:0; max-width:none; }
+.vl-grip { flex-shrink:0; cursor:grab; color:rgba(255,255,255,0.35); font-size:15px; line-height:1;
+  padding:2px 1px; user-select:none; touch-action:none; letter-spacing:-1px; }
+.vl-grip:hover { color:rgba(255,255,255,0.75); }
+.vl-grip:active { cursor:grabbing; }
+.vl-head-collapse { flex-shrink:0; border:none; background:transparent; color:rgba(255,255,255,0.45);
+  font-size:13px; line-height:1; cursor:pointer; padding:3px 5px; border-radius:5px; }
+.vl-head-collapse:hover { color:#fff; background:rgba(255,255,255,0.08); }
+
+/* Collapsed tab */
+.vl-tab { display:none; align-items:center; gap:7px; padding:7px 11px;
+  border:1px solid rgba(255,255,255,0.1); border-radius:100px;
+  background:rgba(8,8,8,0.86); backdrop-filter:blur(20px) saturate(1.3); -webkit-backdrop-filter:blur(20px) saturate(1.3);
+  color:rgba(255,255,255,0.82); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer;
+  box-shadow:0 4px 20px rgba(0,0,0,0.45); }
+.vl-tab:hover { background:rgba(22,22,22,0.92); color:#fff; }
+.vl-dock-collapsed .vl-tab { display:inline-flex; }
+.vl-tab-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.28); flex-shrink:0; }
+.vl-tab-dot.vl-tab-on { background:#4ADE80; box-shadow:0 0 6px rgba(74,222,128,0.5); }
+.vl-tab-dot.vl-tab-loop { background:var(--vl-or); box-shadow:0 0 6px rgba(var(--vl-or-rgb),0.55); }
+.vl-tab-txt { max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.vl-tab-chev { color:rgba(255,255,255,0.4); font-size:10px; }
+
+.vl-dock-row { display:flex; align-items:center; gap:5px; }
+.vl-dk-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  padding:5px 9px; border:1px solid rgba(255,255,255,0.09); border-radius:7px;
+  background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.72);
+  font-family:inherit; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap;
+  transition:background 0.14s,color 0.14s,transform 0.08s;
 }
-.vl-tl-h:hover { box-shadow:0 0 0 4px rgba(245,158,66,0.35); }
-.vl-tl-head {
-  position:absolute;
-  top:50%; transform:translate(-50%,-50%);
-  width:2px; height:14px;
-  background:rgba(255,255,255,0.9);
-  border-radius:1px;
-  pointer-events:none;
-  z-index:3;
+.vl-dk-btn:hover { background:rgba(255,255,255,0.1); color:#fff; }
+.vl-dk-btn:active { transform:scale(0.95); }
+.vl-dk-mini { padding:5px 7px; font-size:10.5px; }
+.vl-dk-kb { padding:3px 10px; }
+.vl-dk-kb svg { display:block; }
+.vl-dk-btn.vl-dk-on { background:rgba(var(--vl-or-rgb),0.16); color:var(--vl-or); border-color:rgba(var(--vl-or-rgb),0.35); }
+.vl-dk-btn.vl-dk-set { color:rgba(74,222,128,0.9); border-color:rgba(74,222,128,0.25); }
+/* Provisional Out: markIn() auto-filled this point, the user hasn't chosen it
+   yet. Dashed + dimmed so it reads as "suggested" next to a solid, set In. */
+.vl-dk-btn.vl-dk-prov {
+  color:rgba(74,222,128,0.5);
+  border-color:rgba(74,222,128,0.22);
+  border-style:dashed;
 }
-.vl-tl-labels {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:9.5px;
-  color:rgba(255,255,255,0.3);
-  font-variant-numeric:tabular-nums;
-  letter-spacing:0.02em;
+.vl-dk-ico { color:rgba(255,255,255,0.4); font-size:13px; }
+
+/* Styled tooltip — replaces native `title`, which is slow, OS-themed and
+   unreliable over a fullscreen player. Positioned by installTooltips(). */
+.vl-tip {
+  position:absolute; transform:translate(-50%,-100%);
+  padding:4px 7px; border-radius:5px;
+  background:rgba(12,12,12,0.96); border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.92);
+  font:600 10.5px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  white-space:nowrap; pointer-events:none; z-index:70;
+  box-shadow:0 2px 10px rgba(0,0,0,0.5);
+  opacity:0; transition:opacity 0.12s;
 }
-.vl-tl-zoom {
-  border:none;
-  background:rgba(255,255,255,0.06);
-  color:rgba(255,255,255,0.25);
-  font-family:inherit;
-  font-size:9px;
-  padding:1px 6px;
-  border-radius:3px;
-  cursor:pointer;
-  letter-spacing:0.03em;
-  transition:background 0.15s,color 0.15s;
-  flex-shrink:0;
-}
-.vl-tl-zoom:hover { background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.65); }
-.vl-tl-zoom-close { color:#F59E42 !important; background:rgba(245,158,66,0.12) !important; }
-.vl-tl-zoom-full  { color:#60A5FA !important; background:rgba(96,165,250,0.10) !important; }
-/* Command word flash below labels */
-.vl-tl-cmd {
-  text-align:center;
-  font-size:9px;
-  font-weight:700;
-  color:#4ADE80;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  overflow:hidden;
-  max-height:0;
-  transition:max-height 0.15s ease, margin-top 0.15s ease;
-  margin-top:0;
-}
-.vl-tl-cmd:not(:empty) {
-  max-height:14px;
-  margin-top:3px;
-}
-/* Window context row — dim, below labels */
-.vl-tl-ctx {
-  display:flex;
-  justify-content:space-between;
-  font-size:8.5px;
-  color:rgba(255,255,255,0.16);
-  font-variant-numeric:tabular-nums;
-  letter-spacing:0.02em;
+.vl-tip.vl-tip-on { opacity:1; }
+.vl-dk-unit { color:rgba(255,255,255,0.35); font-size:10px; }
+
+/* Speed slider + numeric readout */
+.vl-spd { flex:1; min-width:78px; height:4px; -webkit-appearance:none; appearance:none;
+  background:rgba(255,255,255,0.14); border-radius:2px; outline:none; cursor:pointer; }
+.vl-spd::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; border-radius:50%;
+  background:var(--vl-or); border:2px solid rgba(0,0,0,0.3); cursor:grab; }
+.vl-spd::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--vl-or); border:2px solid rgba(0,0,0,0.3); cursor:grab; }
+.vl-spd-val { width:44px; padding:3px 4px; border:1px solid rgba(255,255,255,0.12); border-radius:5px;
+  background:rgba(0,0,0,0.4); color:#fff; font-family:inherit; font-size:11px; font-weight:600; text-align:center;
+  outline:none; -moz-appearance:textfield; }
+.vl-spd-val::-webkit-inner-spin-button,.vl-spd-val::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.vl-spd-val:focus { border-color:rgba(var(--vl-or-rgb),0.5); }
+
+/* Fallback mini-timeline (non-YouTube sites) */
+.vl-mini-wrap { display:none; padding:2px 0; }
+.vl-mini { position:relative; height:22px; background:rgba(255,255,255,0.08); border-radius:5px; }
+.vl-mini-play { position:absolute; top:0; width:2px; height:100%; background:#fff; opacity:0.75; }
+
+/* Presets row inside dock */
+.vl-dock-quick { display:flex; gap:4px; flex-wrap:wrap; }
+
+/* Saved loops */
+.vl-saved { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+.vl-saved-lbl {
+  flex:0 0 100%;
+  color:rgba(255,255,255,0.3); font-size:9px; font-weight:600;
+  text-transform:uppercase; letter-spacing:0.06em;
   margin-top:2px;
+}
+.vl-saved:empty { display:none; }
+.vl-saved-chip {
+  display:inline-flex; align-items:center; gap:4px; padding:4px 7px;
+  border:1px solid rgba(96,165,250,0.25); border-radius:100px;
+  background:rgba(96,165,250,0.1); color:rgba(191,219,254,0.95);
+  font-family:inherit; font-size:10px; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.vl-saved-chip:hover { background:rgba(96,165,250,0.2); }
+
+/* Cross-video library drawer */
+.vl-dk-wide { width:100%; justify-content:center; }
+.vl-lib {
+  max-height:168px; overflow-y:auto; overscroll-behavior:contain;
+  border-top:1px solid rgba(255,255,255,0.07); padding-top:5px;
+}
+.vl-lib::-webkit-scrollbar { width:6px; }
+.vl-lib::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.15); border-radius:3px; }
+.vl-lib-empty { color:rgba(255,255,255,0.3); font-size:10.5px; padding:4px 2px; }
+.vl-lib-vid {
+  color:rgba(255,255,255,0.45); font-size:9.5px; font-weight:600;
+  text-transform:uppercase; letter-spacing:0.05em;
+  margin:6px 0 2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.vl-lib-vid:first-child { margin-top:0; }
+.vl-lib-row {
+  display:flex; align-items:center; gap:6px;
+  padding:3px 4px; border-radius:4px; cursor:pointer;
+}
+.vl-lib-row:hover { background:rgba(255,255,255,0.06); }
+.vl-lib-row.vl-lib-dead { cursor:default; opacity:0.4; }
+.vl-lib-row.vl-lib-dead:hover { background:none; }
+.vl-lib-t { color:var(--vl-or); font-size:10px; font-weight:700; min-width:58px; flex-shrink:0; }
+.vl-lib-l { color:rgba(255,255,255,0.6); font-size:10.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.vl-saved-x { color:rgba(255,255,255,0.4); font-size:12px; line-height:1; }
+.vl-saved-x:hover { color:#F87171; }
+
+/* Delete confirmation — saved items are never removed on a single click.
+   Names the item and offers to open it first. */
+.vl-del-confirm {
+  display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  width:100%; padding:6px 7px;
+  background:rgba(248,113,113,0.08);
+  border:1px solid rgba(248,113,113,0.28); border-radius:7px;
+}
+.vl-del-q { flex:1 1 100%; color:rgba(255,255,255,0.82); font-size:10.5px; font-weight:600; }
+.vl-del-btn {
+  padding:3px 8px; border-radius:5px; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.75);
+  font-family:inherit; font-size:10px; font-weight:600;
+}
+.vl-del-btn:hover { background:rgba(255,255,255,0.12); color:#fff; }
+.vl-del-yes { border-color:rgba(248,113,113,0.45); color:#F87171; }
+.vl-del-yes:hover { background:rgba(248,113,113,0.2); color:#fff; }
+
+/* Close (×) sits beside collapse (▾). Deliberately quieter than ▾ until
+   hovered: collapsing is the everyday action, closing is the rare one. */
+.vl-head-close {
+  border:none; background:transparent; cursor:pointer;
+  color:rgba(255,255,255,0.28); font-size:15px; line-height:1;
+  padding:0 2px; margin-left:1px; font-family:inherit; flex-shrink:0;
+  transition:color 0.15s;
+}
+.vl-head-close:hover { color:#F87171; }
+.vl-close-ask { margin-top:2px; }
+.vl-close-note {
+  flex:1 1 100%; color:rgba(255,255,255,0.45);
+  font-size:9.5px; line-height:1.4; margin:-2px 0 2px;
 }

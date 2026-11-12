@@ -2,11 +2,15 @@
   "manifest_version": 3,
   "name": "SetLoop",
   "short_name": "SetLoop",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "minimum_chrome_version": "120",
-  "description": "Voice-controlled Chrome video looping. Loop sections, adjust speed, and bookmark moments hands-free or with presets.",
+  "description": "Voice-controlled video looping for musicians. Say 'loop last 30 at 50' to practice any section hands-free.",
   "homepage_url": "https://setloop.app",
-  "permissions": ["activeTab", "storage", "scripting"],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -24,7 +28,7 @@
         "https://www.youtube.com/watch*",
         "https://m.youtube.com/watch*"
       ],
-      "js": ["content.js"],
+      "js": ["library.js", "content.js"],
       "css": ["overlay.css"],
       "run_at": "document_idle"
     }

@@ -4,12 +4,9 @@
       "WebSearch",
       "WebFetch(domain:chromestatus.com)",
       "WebFetch(domain:developer.chrome.com)",
-      "WebFetch(domain:medium.com)"
+      "WebFetch(domain:medium.com)",
+      "Bash(node --check content.js)",
+      "Bash(npm run *)"
     ]
-  },
-  "includeCoAuthoredBy": false,
-  "attribution": {
-    "commit": "",
-    "pr": ""
   }
 }

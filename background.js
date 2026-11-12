@@ -6,6 +6,9 @@
 // toggles/queries to the active tab, drives the toolbar badge, and wires
 // Alt+V / Alt+B keyboard commands.
 
+// Brand orange — matches icons/*.png (Canva #FFA31B).
+const BRAND_ORANGE = "#FFA31B";
+
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   if (reason === "install") chrome.tabs.create({ url: "onboarding.html" });
 });
@@ -50,7 +53,7 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
       if (!id) return false;
       if (msg.loopActive) {
         chrome.action.setBadgeText({ text: "L", tabId: id });
-        chrome.action.setBadgeBackgroundColor({ color: "#F59E42", tabId: id });
+        chrome.action.setBadgeBackgroundColor({ color: BRAND_ORANGE, tabId: id });
       } else if (msg.listening) {
         chrome.action.setBadgeText({ text: "ON", tabId: id });
         chrome.action.setBadgeBackgroundColor({ color: "#4ADE80", tabId: id });
@@ -68,7 +71,8 @@ async function ensureContentScript(tabId) {
   if (await ping(tabId)) return true;
   try {
     await chrome.scripting.insertCSS({ target: { tabId }, files: ["overlay.css"] });
-    await chrome.scripting.executeScript({ target: { tabId }, files: ["content.js"] });
+    // library.js first — content.js reads window.SetLoopLibrary at init.
+    await chrome.scripting.executeScript({ target: { tabId }, files: ["library.js", "content.js"] });
     return true;
   } catch { return false; }
 }

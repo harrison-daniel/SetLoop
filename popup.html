@@ -11,8 +11,10 @@
     --t2: rgba(255,255,255,0.42);
     --t3: rgba(255,255,255,0.22);
     --gn: #4ADE80;
-    --or: #F59E42;
-    --or-bg: rgba(245,158,66,0.07);
+    /* Brand orange — matches icons/*.png (Canva #FFA31B). Single source of truth. */
+    --or: #FFA31B;
+    --or-rgb: 255,163,27;
+    --or-bg: rgba(var(--or-rgb),0.07);
     --gn-bg: rgba(74,222,128,0.06);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,8 +28,7 @@
   }
 
   .hd { padding: 16px 16px 12px; border-bottom: 1px solid var(--bd); display: flex; align-items: center; gap: 10px; }
-  .hd-icon { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #F59E42, #EB6D3D); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(245,158,66,0.2); }
-  .hd-icon svg { width: 14px; height: 14px; }
+  .hd-icon { width: 28px; height: 28px; flex-shrink: 0; display: block; }
   .hd-text { flex: 1; }
   .hd-name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
   .hd-name span { color: var(--or); }
@@ -72,96 +73,166 @@
   .bm-empty { font-size: 10.5px; color: var(--t3); font-style: italic; padding: 2px 0; }
   .bm-item { display: flex; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; border-radius: 4px; }
   .bm-item:hover .bm-label { color: var(--t1); }
-  .bm-item-ext .bm-time { color: var(--t2); }
-  .bm-time { font-family: 'DM Sans', monospace; font-size: 11px; font-weight: 600; color: var(--or); white-space: nowrap; }
-  .bm-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .bm-label { font-size: 11px; color: var(--t2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.15s; }
-  .bm-loop { font-size: 9.5px; color: var(--or); opacity: 0.65; font-family: 'DM Sans', monospace; font-weight: 600; letter-spacing: 0.01em; }
-  .bm-edit { width: 18px; height: 18px; border: none; background: none; color: var(--t3); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: color 0.15s, background 0.15s; opacity: 0; flex-shrink: 0; }
-  .bm-item:hover .bm-edit { opacity: 1; }
-  .bm-edit:hover { color: #60A5FA; background: rgba(96,165,250,0.1); }
-  .bm-del { width: 18px; height: 18px; border: none; background: none; color: var(--t3); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: color 0.15s, background 0.15s; opacity: 0; font-size: 14px; line-height: 1; flex-shrink: 0; }
+  .bm-time { font-family: 'DM Sans', monospace; font-size: 11px; font-weight: 600; color: var(--or); min-width: 34px; }
+  .bm-label { font-size: 11px; color: var(--t2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.15s; }
+  .bm-del { width: 18px; height: 18px; border: none; background: none; color: var(--t3); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: color 0.15s, background 0.15s; opacity: 0; font-size: 14px; line-height: 1; }
   .bm-item:hover .bm-del { opacity: 1; }
   .bm-del:hover { color: #F87171; background: rgba(248,113,113,0.1); }
-  .bm-note-input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; color: var(--t1); font-family: inherit; font-size: 11px; padding: 1px 5px; width: 100%; outline: none; }
-  .bm-note-input:focus { border-color: rgba(245,158,66,0.4); }
+  .bm-item.bm-confirming .bm-del { opacity: 1; color: #F87171; }
+  .bm-ask {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    padding: 6px 7px; margin: 2px 0 4px;
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.28); border-radius: 7px;
+  }
+  .bm-ask-q { flex: 1 1 100%; font-size: 10.5px; font-weight: 600; color: var(--t1); }
+  .bm-ask-btn {
+    padding: 3px 8px; border-radius: 5px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05); color: var(--t2);
+    font-family: inherit; font-size: 10px; font-weight: 600;
+  }
+  .bm-ask-btn:hover { background: rgba(255,255,255,0.12); color: var(--t1); }
+  .bm-ask-yes { border-color: rgba(248,113,113,0.45); color: #F87171; }
+  .bm-ask-yes:hover { background: rgba(248,113,113,0.2); color: #fff; }
 
   .ft { padding: 8px 16px 12px; border-top: 1px solid var(--bd); }
   .ft-row { font-size: 10px; color: var(--t3); display: flex; align-items: center; gap: 3px; }
   kbd { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); padding: 0 4px; border-radius: 3px; font-family: 'DM Sans', monospace; font-size: 9.5px; font-weight: 600; color: var(--t2); }
+
+  /* Voice-only settings, dimmed while the mic is off. Still reachable — you
+     can set your mode before switching voice on. */
+  #voiceGroup { transition: opacity 0.18s; }
+  #voiceGroup.voice-off { opacity: 0.45; }
+
+  /* Cross-video library */
+  .lib-count { color: var(--t3); font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .lib-grp { margin-bottom: 8px; }
+  .lib-grp:last-child { margin-bottom: 0; }
+  .lib-vid {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 600; color: var(--t2);
+    padding: 3px 0; overflow: hidden;
+  }
+  .lib-vid-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lib-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 0 3px 8px; border-radius: 4px; cursor: pointer;
+  }
+  .lib-row:hover { background: rgba(255,255,255,0.04); }
+  .lib-row.lib-dead { cursor: default; opacity: 0.4; }
+  .lib-row.lib-dead:hover { background: none; }
+  .lib-t { font-family: 'DM Sans', monospace; font-size: 10.5px; font-weight: 600; color: var(--or); min-width: 56px; }
+  .lib-l { font-size: 10.5px; color: var(--t2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lib-go { font-size: 10px; color: var(--t3); flex-shrink: 0; }
+  .lib-row:hover .lib-go { color: var(--or); }
 </style>
 </head>
 <body>
 
 <div class="hd">
-  <div class="hd-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-    </svg>
-  </div>
+  <img class="hd-icon" src="icons/icon48.png" alt="SetLoop">
+
   <div class="hd-text">
     <div class="hd-name">Set<span>Loop</span></div>
-    <div class="hd-sub">Hands-free video looping</div>
+    <div class="hd-sub">Loop · slow down · mark the spot</div>
   </div>
 </div>
 
 <div class="tg">
   <div>
-    <div class="tg-title">SetLoop</div>
-    <div class="tg-sub">Show overlay and controls — mic stays off</div>
+    <div class="tg-title">SetLoop on this video</div>
+    <div class="tg-sub">Shows the control panel — In/Out, speed, metronome</div>
+  </div>
+  <label class="sw"><input type="checkbox" id="swPanel"><div class="sl"></div></label>
+</div>
+
+<div class="tg">
+  <div>
+    <div class="tg-title">Voice control</div>
+    <div class="tg-sub">Activates microphone on this tab — optional</div>
   </div>
   <label class="sw"><input type="checkbox" id="sw"><div class="sl"></div></label>
 </div>
 
 <div class="st">
   <div class="st-dot" id="dot"></div>
-  <div class="st-txt" id="stxt">Inactive</div>
+  <div class="st-txt" id="stxt">Off</div>
 </div>
 
-<div class="pv">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-  <p>Mic is <b>off by default</b> — tap the 🎙 icon on the overlay to enable voice. Uses Chrome's built-in speech API; audio never leaves Chrome. See <a href="privacy.html" target="_blank" style="color:inherit;text-decoration:underline;">privacy</a>.</p>
-</div>
-
-<div>
-  <div style="padding:10px 16px 2px;">
-    <div class="tg-title" id="modeLabel">Always On</div>
-    <div class="tg-sub" id="modeSub">Mic stays on — speak commands anytime</div>
+<!-- Everything below depends on the microphone; dimmed via .voice-off when
+     voice is switched off so dead controls don't read as live. -->
+<div id="voiceGroup">
+  <div class="pv">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <p>Uses Chrome's built-in Web Speech API. Chrome handles transcription; SetLoop itself never records, stores, or forwards audio. See <a href="privacy.html" target="_blank" style="color:inherit;text-decoration:underline;">privacy</a>.</p>
   </div>
-  <div class="mode-bar">
-    <button class="mode-btn mode-active" id="modeAlways">🎙 Always On</button>
-    <button class="mode-btn" id="modePtt">⌨ Hold ` Key</button>
-  </div>
-</div>
 
-<div class="tg">
   <div>
-    <div class="tg-title">Strict parsing</div>
-    <div class="tg-sub">Require "loop" prefix — blocks video false positives</div>
+    <div style="padding:10px 16px 2px;">
+      <div class="tg-title" id="modeLabel">Always On</div>
+      <div class="tg-sub" id="modeSub">Mic stays on — speak commands anytime</div>
+    </div>
+    <div class="mode-bar">
+      <button class="mode-btn mode-active" id="modeAlways">🎙 Always On</button>
+      <button class="mode-btn" id="modePtt">⌨ Hold ` Key</button>
+    </div>
   </div>
-  <label class="sw"><input type="checkbox" id="swStrict" checked><div class="sl"></div></label>
-</div>
 
-<div class="tg">
-  <div>
-    <div class="tg-title">Auto-duck video</div>
-    <div class="tg-sub">Lower video volume while listening</div>
+  <div class="tg">
+    <div>
+      <div class="tg-title">Strict parsing</div>
+      <div class="tg-sub">Require "loop" prefix — blocks video false positives</div>
+    </div>
+    <label class="sw"><input type="checkbox" id="swStrict" checked><div class="sl"></div></label>
   </div>
-  <label class="sw"><input type="checkbox" id="swDuck"><div class="sl"></div></label>
+
+  <div class="tg">
+    <div>
+      <div class="tg-title">Auto-duck video</div>
+      <div class="tg-sub">Lower video volume while listening</div>
+    </div>
+    <label class="sw"><input type="checkbox" id="swDuck"><div class="sl"></div></label>
+  </div>
 </div>
 
 <div class="sec" id="bmSec">
-  <div class="sec-t">Bookmarks <span style="font-weight:400;opacity:0.5;text-transform:none;letter-spacing:0">— click to open loop</span></div>
+  <div class="sec-t">This video</div>
   <div id="bms"><div class="bm-empty">None yet — say "bookmark" or press Alt+B</div></div>
-  <div style="font-size:9px;color:var(--t3);margin-top:5px;line-height:1.4;">Stored locally — cleared with Chrome browsing history.</div>
+</div>
+
+<!-- Cross-video library. Populated straight from chrome.storage, so it works
+     even on pages where no content script is running. -->
+<div class="sec" id="libSec" hidden>
+  <div class="sec-t">All saved <span class="lib-count" id="libCount"></span></div>
+  <div id="lib"></div>
 </div>
 
 <div class="sec">
-  <div class="sec-t">Voice Commands</div>
+  <div class="sec-t">On-Screen Panel</div>
+  <div class="tip"><b>Drag</b> the <b>⠿</b> grip to move the panel; the <b>▾</b> collapses it to a tab that still shows your live loop (time · speed · reps), and the <b>×</b> turns SetLoop off for this video — Alt+V or the toolbar icon brings it back.</div>
+  <div class="tip"><b>⟦ In</b> marks the start and drops a provisional end marker · <b>Out ⟧</b> sets the end at the playhead · <b>⟳ Loop</b> stops/restarts.</div>
+  <div class="tip">Drag the orange <b>In/Out handles</b> on the progress bar to fine-tune. Setting the end — by button, click or drag — starts the loop.</div>
+  <div class="tip"><b>Speed slider</b> sets any playback rate (0.25×–2×) · <b>♩ Metro</b> is a built-in metronome (set BPM).</div>
+  <div class="tip"><b>★ saves</b> whichever makes sense: with a loop marked it stores the range + speed; with none it stores the current moment. <kbd>b</kbd> forces a plain bookmark even mid-loop.</div>
+  <div class="tip"><b>☰ Library</b> lists everything saved across every video. Click a row to open it in a new tab — a saved loop starts running there automatically.</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">Keyboard Mode &nbsp;(<kbd>⌨</kbd> button or <kbd>Alt</kbd>+<kbd>K</kbd>)</div>
+  <div class="cm"><code>i</code> / <code>o</code> <span class="cm-d">mark In / Out</span></div>
+  <div class="cm"><code>l</code> <span class="cm-d">loop on / off</span></div>
+  <div class="cm"><code>[</code> / <code>]</code> <span class="cm-d">speed −/＋ 5%</span> &nbsp; <code>\</code> <span class="cm-d">reset to 1×</span></div>
+  <div class="cm"><code>m</code> <span class="cm-d">metronome</span> &nbsp; <code>r</code> <span class="cm-d">ramp</span> &nbsp; <code>p</code> <span class="cm-d">play / pause</span></div>
+  <div class="cm"><code>s</code> <span class="cm-d">save (loop or moment)</span> &nbsp; <code>b</code> <span class="cm-d">bookmark the moment</span></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">Voice commands <span style="text-transform:none;letter-spacing:0;color:var(--t3);font-weight:500;">· optional</span></div>
   <div class="cm"><code>loop last 30 at 75</code> <span class="cm-d">loop 30s at 75% speed</span></div>
   <div class="cm"><code>loop last 20 at 50 ramp</code> <span class="cm-d">speed up each loop</span></div>
   <div class="cm"><code>loop 1:30 to 2:00</code> <span class="cm-d">loop a time range</span></div>
-  <div class="cm"><code>mark start</code> / <code>mark stop</code> <span class="cm-d">set in/out points</span></div>
+  <div class="cm"><code>mark start</code> / <code>mark end</code> <span class="cm-d">set in/out points</span></div>
   <div class="cm"><code>stop</code> <span class="cm-d">end loop, restore speed</span></div>
   <div class="cm"><code>wider [N]</code> / <code>tighter [N]</code> <span class="cm-d">start ±Ns (default 2)</span></div>
   <div class="cm"><code>trim [N]</code> / <code>extend [N]</code> <span class="cm-d">end ±Ns (default 2)</span></div>
@@ -170,6 +241,8 @@
   <div class="cm"><code>speed 63</code> <span class="cm-d">set exact speed</span></div>
   <div class="cm"><code>slower</code> / <code>faster</code> <span class="cm-d">±25%</span></div>
   <div class="cm"><code>back 10</code> / <code>forward 10</code> <span class="cm-d">seek</span></div>
+  <div class="cm"><code>save loop</code> · <code>loop one</code> / <code>loop two</code> <span class="cm-d">save &amp; recall loops</span></div>
+  <div class="cm"><code>metronome 90</code> / <code>stop metronome</code> <span class="cm-d">click track at BPM</span></div>
   <div class="cm"><code>bookmark</code> / <code>copy link</code> / <code>mic off</code></div>
 </div>
 
@@ -183,9 +256,10 @@
 </div>
 
 <div class="ft">
-  <div class="ft-row">Voice: <kbd>Alt</kbd>+<kbd>V</kbd> · Bookmark: <kbd>Alt</kbd>+<kbd>B</kbd> · PTT: hold <kbd>`</kbd></div>
+  <div class="ft-row">Voice: <kbd>Alt</kbd>+<kbd>V</kbd> · Save: <kbd>Alt</kbd>+<kbd>B</kbd> · Keys: <kbd>Alt</kbd>+<kbd>K</kbd> · PTT: hold <kbd>`</kbd></div>
 </div>
 
+<script src="library.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>
