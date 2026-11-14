@@ -2,9 +2,9 @@
 
 [![build](https://github.com/harrison-daniel/SetLoop/actions/workflows/build.yml/badge.svg)](https://github.com/harrison-daniel/SetLoop/actions/workflows/build.yml)
 
-Video looping for musicians on Chrome. Loop any section, slow it down, run a metronome, and mark the spots you keep coming back to.
+Voice-controlled video looping for musicians. Say **"loop last 30 at 75"** to repeat the last 30 seconds at 75% speed, or **"loop stop"** when done.
 
-The on-screen panel, timeline In/Out markers, keyboard shortcuts and saved library all work with **no microphone**. Voice is optional: turn it on and say **"loop last 30 at 75"** to loop the last 30 seconds at 75% speed, or **"loop stop"** when done.
+Prefer not to talk? The on-screen panel, timeline In/Out markers, keyboard shortcuts, metronome and saved library all work without the microphone.
 
 ## Install
 

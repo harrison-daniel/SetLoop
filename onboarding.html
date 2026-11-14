@@ -91,34 +91,34 @@
   <div class="hero">
     <img class="icon" src="icons/icon128.png" alt="SetLoop">
     <h1>Set<span>Loop</span></h1>
-    <p class="subtitle">Loop any section of any video, slow it down, and mark the spots you keep coming back to. Works the moment you open a video — add your voice only if you want it.</p>
+    <p class="subtitle">Voice-controlled video looping for hands-free practice. Just say "loop last 30 at 75" to repeat and slow down any section—or use the on-screen panel, timeline, and metronome. Save your set loops to come back to practice easily.</p>
   </div>
 
   <div class="steps">
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-body">
-        <div class="step-title">Open any video — nothing to set up</div>
-        <div class="step-desc">Click the SetLoop icon in your toolbar and switch on <strong>SetLoop on this video</strong>. The panel appears on the player and stays on for every video from then on — until you turn it off. Looping, speed, the metronome, bookmarks and your saved library all work with <strong>no permissions at all</strong>.</div>
+        <div class="step-title">Turn SetLoop on</div>
+        <div class="step-desc">Open a video, click the SetLoop icon in your toolbar, and switch on <strong>SetLoop on this video</strong>. The panel appears on the player and stays on for every video after that, until you turn it off.</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-body">
-        <div class="step-title">Loop a section</div>
-        <div class="step-desc">Hit <kbd>In</kbd> at the start — an end marker appears 10 seconds later. Then either hit <kbd>Out</kbd> where you want it to end, or drag the end marker along the progress bar. Either way the loop starts as soon as you set it. <kbd>⟳ Loop</kbd> stops and restarts; drop the speed to work a tricky passage slowly.</div>
+        <div class="step-title">Say a command</div>
+        <div class="step-desc">Press <kbd>Alt</kbd> + <kbd>V</kbd> to turn the mic on, then say <strong>"loop last 30 at 75"</strong> to repeat the last 30 seconds at 75% speed. Try <strong>"slower"</strong>, <strong>"tighter"</strong>, <strong>"metronome 90"</strong>, or <strong>"stop"</strong>. Chrome asks for microphone access the first time on each site; allow it once and you're set.</div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button id="grantMic" class="ob-btn ob-btn-ghost">Grant the mic now</button>
+          <span id="micStatus" style="font-size:13px;color:var(--text2);"></span>
+        </div>
+        <div class="step-note">Optional head start. Chrome still asks once on each video site, because speech runs on the site's own page.</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <div class="step-title">Optional — add your voice</div>
-        <div class="step-desc">Press <kbd>Alt</kbd> + <kbd>V</kbd> on a video to turn the mic on, then say <strong>"loop last 30 at 50 percent"</strong>. Chrome asks for microphone access the first time on each site — allow it once per site and you're set.</div>
-        <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button id="grantMic" class="ob-btn ob-btn-ghost">Grant the mic now instead</button>
-          <span id="micStatus" style="font-size:13px;color:var(--text2);"></span>
-        </div>
-        <div class="step-note">Optional head start. Chrome still asks once on each video site, because speech runs on the site's own page.</div>
+        <div class="step-title">Or set the loop by hand</div>
+        <div class="step-desc">Don't want to talk? Hit <kbd>In</kbd> at the start and an end marker appears 10 seconds later. Hit <kbd>Out</kbd> where you want it to end, or drag that marker along the progress bar; either way the loop starts as soon as you set it. Speed, metronome, saved loops and bookmarks all work without the mic.</div>
       </div>
     </div>
   </div>

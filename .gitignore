@@ -16,3 +16,4 @@ site/icons/
 !.dev.vars.example
 .env*
 !.env.example
+*.zip
