@@ -8,7 +8,7 @@ Prefer not to talk? The on-screen panel, timeline In/Out markers, keyboard short
 
 ## Install
 
-[Chrome Web Store →](#) *(link when published)*
+[Chrome Web Store →](https://setloop.app/chrome)
 
 Or load unpacked:
 1. Clone this repo and run `node build.js`
